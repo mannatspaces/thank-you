@@ -1,0 +1,449 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#050816;
+color:white;
+overflow-x:hidden;
+min-height:100vh;
+}
+
+/* Animated Background */
+
+.background{
+position:fixed;
+inset:0;
+z-index:-2;
+
+background:
+linear-gradient(
+135deg,
+#050816,
+#0f172a,
+#312e81,
+#581c87,
+#111827
+);
+
+background-size:400% 400%;
+animation:bgMove 15s ease infinite;
+}
+
+@keyframes bgMove{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+/* Stars */
+
+.particles{
+position:fixed;
+inset:0;
+z-index:-1;
+overflow:hidden;
+opacity:.6;
+}
+
+.particles::before{
+content:"";
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+
+box-shadow:
+100px 100px white,
+250px 200px white,
+400px 350px white,
+550px 120px white,
+700px 420px white,
+850px 180px white,
+1000px 300px white,
+1200px 150px white,
+1350px 450px white,
+1500px 250px white;
+
+animation:twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle{
+from{
+opacity:.2;
+}
+to{
+opacity:1;
+}
+}
+
+/* Sections */
+
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:30px;
+text-align:center;
+}
+
+.hidden{
+display:none;
+}
+
+/* Glass Cards */
+
+.glass,
+.glass-card,
+.letter-card{
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(18px);
+
+border:1px solid rgba(255,255,255,.15);
+
+border-radius:30px;
+
+padding:30px;
+
+width:100%;
+max-width:850px;
+
+box-shadow:
+0 8px 40px rgba(0,0,0,.3);
+}
+
+/* Hero */
+
+.hero h1{
+font-size:4rem;
+margin:15px 0;
+}
+
+.hero h3{
+opacity:.8;
+}
+
+.hero p{
+line-height:1.9;
+font-size:1.1rem;
+}
+
+/* Buttons */
+
+button{
+margin-top:25px;
+
+padding:14px 34px;
+
+border:none;
+
+border-radius:50px;
+
+cursor:pointer;
+
+font-size:1rem;
+
+font-weight:600;
+
+background:white;
+
+color:#6d28d9;
+
+transition:.35s;
+}
+
+button:hover{
+
+transform:translateY(-4px) scale(1.05);
+
+}
+
+/* Music Button */
+
+#musicBtn{
+
+position:fixed;
+
+right:20px;
+
+bottom:20px;
+
+width:55px;
+
+height:55px;
+
+border-radius:50%;
+
+font-size:1.2rem;
+
+z-index:999;
+}
+
+/* Story */
+
+.story-box{
+
+max-width:850px;
+
+padding:20px;
+}
+
+.line{
+
+opacity:0;
+
+transform:translateY(50px);
+
+margin:25px 0;
+
+font-size:1.3rem;
+
+transition:1s;
+}
+
+.line.show{
+
+opacity:1;
+
+transform:translateY(0);
+}
+
+.highlight{
+
+font-size:2rem;
+
+font-weight:700;
+
+color:#ffd6e7;
+}
+
+/* Trust */
+
+.glass-card h2{
+
+font-size:2rem;
+
+margin-bottom:20px;
+}
+
+.glass-card p{
+
+line-height:2;
+
+margin:15px 0;
+
+font-size:1.1rem;
+}
+
+/* Letter */
+
+.letter-card{
+
+text-align:left;
+}
+
+.letter-card h2{
+
+text-align:center;
+
+margin-bottom:25px;
+}
+
+.letter-card h1{
+
+text-align:center;
+
+margin:35px 0;
+
+color:#ffd6e7;
+}
+
+.letter-card h3{
+
+text-align:center;
+
+margin-top:30px;
+}
+
+.letter-card p{
+
+line-height:2;
+
+margin:15px 0;
+}
+
+.song{
+
+text-align:center;
+
+margin-top:30px;
+
+font-style:italic;
+
+opacity:.9;
+}
+
+/* Fade Animation */
+
+.fadeUp{
+
+animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+
+from{
+opacity:0;
+transform:translateY(50px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:2.4rem;
+}
+
+.hero p{
+font-size:1rem;
+}
+
+.line{
+font-size:1.1rem;
+}
+
+.highlight{
+font-size:1.5rem;
+}
+
+.glass,
+.glass-card,
+.letter-card{
+padding:22px;
+}
+
+}
+
+/* Floating Glow */
+
+body::after{
+
+content:"";
+
+position:fixed;
+
+width:500px;
+height:500px;
+
+background:
+radial-gradient(
+circle,
+rgba(255,105,180,.15),
+transparent 70%
+);
+
+top:-200px;
+right:-200px;
+
+pointer-events:none;
+
+animation:glowMove 10s ease infinite;
+}
+
+@keyframes glowMove{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.3);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
+/* Smooth Letter Animation */
+
+.letter-card{
+
+animation:letterOpen 1.2s ease;
+}
+
+@keyframes letterOpen{
+
+from{
+
+opacity:0;
+
+transform:
+translateY(80px)
+scale(.95);
+
+}
+
+to{
+
+opacity:1;
+
+transform:
+translateY(0)
+scale(1);
+
+}
+
+}
+
+.memory-block{
+margin:30px 0;
+padding:25px;
+border-radius:20px;
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.08);
+}
+
+.memory-block h3{
+margin-bottom:15px;
+color:#ffd6e7;
+}
+
+.memory-block p{
+line-height:2;
+}
+
+.final-block{
+text-align:center;
+background:rgba(255,255,255,.08);
+}
